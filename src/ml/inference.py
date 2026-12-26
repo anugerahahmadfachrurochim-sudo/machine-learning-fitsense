@@ -151,8 +151,11 @@ class ActivityPredictor:
             for entry in screening.organ_screening.values()
         ):
             recommendation_keys.append("rec_symptoms")
-        if float(activity.get("sleep_hours", 7)) < 7:
+        sleep_hours = activity.get("sleep_hours")
+        if sleep_hours is not None and float(sleep_hours) < 7:
             recommendation_keys.append("rec_sleep")
+        # Body-profile insights (obesity/calorie plan) are owned by screening.
+        recommendation_keys.extend(screening.recommendation_keys)
         if recommendation_keys or symptom_risk == "high":
             recommendation_keys.append("rec_medical_review")
 

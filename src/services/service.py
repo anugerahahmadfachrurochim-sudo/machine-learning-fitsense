@@ -37,8 +37,10 @@ def _dedupe(items: list[str]) -> list[str]:
 def _envelope(observation: Observation, locale: str) -> dict:
     locale = locale if locale in SUPPORTED_LOCALES else "id"
     fitness = classify_activity(observation.to_dict())
+    supplied = set(observation.values.keys()) | set(observation.symptoms)
     health = screen_health(
         observation.to_dict(),
+        supplied=supplied,
         locale=locale,
         profile={"profile": observation.profile},
         now=observation.observed_at,
