@@ -118,7 +118,7 @@ def test_goal_plan_endpoint_returns_a_complete_muscle_flow() -> None:
     assert body["profileComplete"] is True
     assert len(body["steps"]) >= 5
     assert body["training"]["category"] == "gym"
-    assert body["modelVersion"] == "goal-plan-v1"
+    assert body["modelVersion"] == "body-intelligence-v1"
 
 
 def test_predict_gives_gym_its_own_recommendation() -> None:
