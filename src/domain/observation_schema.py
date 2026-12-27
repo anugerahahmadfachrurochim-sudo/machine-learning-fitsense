@@ -38,6 +38,7 @@ OBSERVATION_FIELDS: dict[str, FieldSpec] = {
     "body_weight_kg": _spec("kg", 10, 400),
     "waist_cm": _spec("cm", 30, 250),
     "body_fat_percent": _spec("%", 1, 75),
+    "muscle_mass_kg": _spec("kg", 5, 150),
     "age_years": _spec("years", 0, 120),
     # Vitals
     "heart_rate": _spec("bpm", 20, 250),

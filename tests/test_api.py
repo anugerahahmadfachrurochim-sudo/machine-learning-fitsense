@@ -99,6 +99,28 @@ def test_predict_endpoint_serves_the_registry() -> None:
     assert set(body["disclaimers"]) == {"id", "en"}
 
 
+def test_goal_plan_endpoint_returns_a_complete_muscle_flow() -> None:
+    response = client.post(
+        "/goal-plan?locale=id",
+        json={
+            "goal": "gain_muscle",
+            "height_cm": 175,
+            "body_weight_kg": 70,
+            "age_years": 28,
+            "sex": "male",
+            "activity_kind": "gym",
+        },
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["goal"] == "gain_muscle"
+    assert body["profileComplete"] is True
+    assert len(body["steps"]) >= 5
+    assert body["training"]["category"] == "gym"
+    assert body["modelVersion"] == "goal-plan-v1"
+
+
 def test_predict_gives_gym_its_own_recommendation() -> None:
     response = client.post(
         "/predict?locale=id", json={"activity_kind": "gym", "duration_minutes": 30}

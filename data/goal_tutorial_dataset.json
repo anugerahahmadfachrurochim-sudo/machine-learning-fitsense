@@ -1,0 +1,242 @@
+[
+  {
+    "goal": "gain_weight",
+    "step_key": "baseline",
+    "order": 1,
+    "route": "/goals/gain_weight/baseline",
+    "title": "Tetapkan baseline",
+    "description": "Catat data awal sebelum memulai.",
+    "instructions": [
+      "Catat berat badan pada waktu yang sama selama tiga hari.",
+      "Ukur tinggi badan dan simpan tanggal pengukuran.",
+      "Gunakan rata-rata mingguan sebagai baseline, bukan satu angka harian."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_weight",
+    "step_key": "nutrition",
+    "order": 2,
+    "route": "/goals/gain_weight/nutrition",
+    "title": "Atur nutrisi",
+    "description": "Ikuti target nutrisi yang tampil di halaman ini.",
+    "instructions": [
+      "Tambahkan sekitar 300 kcal dari makanan padat gizi sesuai target yang tersedia.",
+      "Susun tiga makan utama dan satu sampai dua camilan terencana.",
+      "Tinjau tren berat setelah tujuh hari sebelum mengubah porsi lagi."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_weight",
+    "step_key": "strength",
+    "order": 3,
+    "route": "/goals/gain_weight/strength",
+    "title": "Latihan kekuatan",
+    "description": "Gunakan teknik yang benar dan tingkatkan bertahap.",
+    "instructions": [
+      "Pilih satu gerakan dorong, tarik, kaki, dan inti dari katalog Gym.",
+      "Mulai dengan beban yang memungkinkan teknik stabil sepanjang set.",
+      "Catat set, repetisi, dan beban pada workout yang benar-benar selesai."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_weight",
+    "step_key": "recovery",
+    "order": 4,
+    "route": "/goals/gain_weight/recovery",
+    "title": "Pemulihan",
+    "description": "Tidur cukup dan beri jeda pemulihan.",
+    "instructions": [
+      "Jadwalkan hari pemulihan setelah melatih kelompok otot yang sama.",
+      "Tidur dan bangun pada jadwal yang konsisten.",
+      "Kurangi intensitas bila nyeri menetap, pusing, atau performa turun tajam."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_weight",
+    "step_key": "review",
+    "order": 5,
+    "route": "/goals/gain_weight/review",
+    "title": "Tinjau progres",
+    "description": "Catat hasil dan evaluasi secara berkala.",
+    "instructions": [
+      "Bandingkan rata-rata berat minggu ini dengan minggu sebelumnya.",
+      "Periksa kepatuhan makan dan sesi latihan dari data yang tercatat.",
+      "Ubah satu variabel saja dan tinjau kembali minggu berikutnya."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_muscle",
+    "step_key": "baseline",
+    "order": 1,
+    "route": "/goals/gain_muscle/baseline",
+    "title": "Tetapkan baseline",
+    "description": "Catat data awal sebelum memulai.",
+    "instructions": [
+      "Catat beban, repetisi, dan kualitas teknik untuk setiap gerakan utama.",
+      "Ambil ukuran atau foto progres dengan kondisi dan pencahayaan konsisten.",
+      "Jangan menyimpulkan perubahan otot dari satu sesi saja."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_muscle",
+    "step_key": "technique",
+    "order": 2,
+    "route": "/goals/gain_muscle/technique",
+    "title": "Kuasai teknik",
+    "description": "Gunakan rentang gerak nyaman dan tempo terkontrol.",
+    "instructions": [
+      "Atur posisi awal, napas, dan rentang gerak sebelum menambah beban.",
+      "Lakukan repetisi dengan tempo terkontrol tanpa mengorbankan postur.",
+      "Hentikan set bila nyeri tajam atau teknik tidak lagi stabil."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_muscle",
+    "step_key": "progression",
+    "order": 3,
+    "route": "/goals/gain_muscle/progression",
+    "title": "Progressive overload",
+    "description": "Tambah repetisi atau beban sedikit demi sedikit.",
+    "instructions": [
+      "Pertahankan beban sampai seluruh repetisi dapat dilakukan dengan teknik baik.",
+      "Naikkan satu atau dua repetisi sebelum menambah beban kecil.",
+      "Catat perubahan agar peningkatan dapat ditelusuri dari sesi nyata."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_muscle",
+    "step_key": "protein",
+    "order": 4,
+    "route": "/goals/gain_muscle/protein",
+    "title": "Cukupi protein",
+    "description": "Sebarkan asupan protein sepanjang hari.",
+    "instructions": [
+      "Gunakan target protein yang tersedia bila berat badan sudah tercatat.",
+      "Sebarkan sumber protein pada makan utama, bukan hanya satu waktu.",
+      "Pilih sumber makanan sesuai alergi, preferensi, dan kondisi kesehatan."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "gain_muscle",
+    "step_key": "recovery",
+    "order": 5,
+    "route": "/goals/gain_muscle/recovery",
+    "title": "Pemulihan",
+    "description": "Tidur cukup dan beri jeda pemulihan.",
+    "instructions": [
+      "Berikan setidaknya 48 jam sebelum melatih kelompok otot yang sama lagi.",
+      "Pertahankan tidur dan asupan cairan yang konsisten.",
+      "Jadwalkan deload atau kurangi volume bila kelelahan terus meningkat."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "lose_weight",
+    "step_key": "baseline",
+    "order": 1,
+    "route": "/goals/lose_weight/baseline",
+    "title": "Tetapkan baseline",
+    "description": "Catat data awal sebelum memulai.",
+    "instructions": [
+      "Catat berat, lingkar pinggang, langkah, dan gejala pada tanggal yang sama.",
+      "Gunakan rata-rata mingguan untuk mengurangi pengaruh fluktuasi cairan.",
+      "Simpan baseline sebelum mengubah makan atau volume latihan."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "lose_weight",
+    "step_key": "nutrition",
+    "order": 2,
+    "route": "/goals/lose_weight/nutrition",
+    "title": "Atur nutrisi",
+    "description": "Ikuti target nutrisi yang tampil di halaman ini.",
+    "instructions": [
+      "Gunakan defisit moderat dari target yang dihitung, bukan diet ekstrem.",
+      "Prioritaskan protein, sayur, serat, dan cairan yang dapat dipantau.",
+      "Tinjau tren dua minggu sebelum mengurangi kalori kembali."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "lose_weight",
+    "step_key": "cardio",
+    "order": 3,
+    "route": "/goals/lose_weight/cardio",
+    "title": "Mulai cardio",
+    "description": "Mulai low-impact dan tambah durasi sesuai kemampuan.",
+    "instructions": [
+      "Mulai dari cardio low-impact dengan durasi yang dapat diselesaikan nyaman.",
+      "Naikkan durasi atau frekuensi secara bertahap, bukan keduanya sekaligus.",
+      "Berhenti dan cari bantuan bila muncul nyeri dada atau sesak berat."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "lose_weight",
+    "step_key": "strength",
+    "order": 4,
+    "route": "/goals/lose_weight/strength",
+    "title": "Latihan kekuatan",
+    "description": "Gunakan teknik yang benar dan tingkatkan bertahap.",
+    "instructions": [
+      "Lakukan latihan kekuatan dua sampai tiga kali per minggu sesuai kemampuan.",
+      "Gunakan gerakan seluruh tubuh untuk mempertahankan massa otot.",
+      "Catat sesi yang selesai dan pemulihan sebelum meningkatkan volume."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  },
+  {
+    "goal": "lose_weight",
+    "step_key": "review",
+    "order": 5,
+    "route": "/goals/lose_weight/review",
+    "title": "Tinjau progres",
+    "description": "Catat hasil dan evaluasi secara berkala.",
+    "instructions": [
+      "Bandingkan rata-rata berat dan lingkar pinggang antar minggu.",
+      "Periksa data makan, langkah, cardio, dan latihan kekuatan.",
+      "Pertahankan perubahan kecil yang dapat dilakukan secara konsisten."
+    ],
+    "estimated_minutes": 10,
+    "source": "goal_plan_rules",
+    "contains_user_measurements": false
+  }
+]
