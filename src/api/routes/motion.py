@@ -19,7 +19,8 @@ def predict_motion(window: dict[str, Any]) -> dict[str, Any]:
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
 
+    locale = str(window.get("locale") or "id")
     return {
         "windowId": parsed.window_id,
-        **classify_motion(features),
+        **classify_motion(features, locale=locale),
     }

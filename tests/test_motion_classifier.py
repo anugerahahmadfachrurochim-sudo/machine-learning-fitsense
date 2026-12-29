@@ -10,5 +10,21 @@ def test_motion_classifier_returns_a_versioned_prediction():
     )
 
     assert result["activity"] == "walking"
+    assert result["activityLabel"] == "Jalan kaki"
+    assert result["locale"] == "id"
     assert result["modelVersion"] == "motion-baseline-v1"
     assert result["source"] == "backend_fallback"
+
+
+def test_motion_classifier_localizes_english_label():
+    result = classify_motion(
+        {
+            "accelerometer_magnitude_std": 2.4,
+            "gyroscope_magnitude_mean": 1.1,
+        },
+        locale="en",
+    )
+
+    assert result["activity"] == "running"
+    assert result["activityLabel"] == "Running"
+    assert result["locale"] == "en"

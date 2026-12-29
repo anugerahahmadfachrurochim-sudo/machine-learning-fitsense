@@ -96,6 +96,13 @@ MESSAGES = {
         "rec_weight_plan": "Gunakan rencana kalori dan langkah penurunan berat badan bertahap di bawah.",
         "rec_weight_supervision": "Obesitas berat: mulai program penurunan berat badan dengan pendampingan tenaga kesehatan.",
         "rec_weight_gain": "Fokus tambah berat badan bertahap dengan asupan protein dan latihan kekuatan.",
+        "motion_walking": "Jalan kaki",
+        "motion_running": "Lari",
+        "motion_jogging": "Joging",
+        "motion_cycling": "Bersepeda",
+        "motion_standing": "Berdiri",
+        "motion_sitting": "Duduk",
+        "motion_unknown": "Tidak diketahui",
     },
     "en": {
         "screening_only": "This result is educational screening, not a diagnosis.",
@@ -190,6 +197,13 @@ MESSAGES = {
         "rec_weight_plan": "Use the calorie target and gradual weight-loss steps below.",
         "rec_weight_supervision": "Severe obesity: start a weight-loss program with health professional supervision.",
         "rec_weight_gain": "Focus on gradual weight gain with enough protein and strength training.",
+        "motion_walking": "Walking",
+        "motion_running": "Running",
+        "motion_jogging": "Jogging",
+        "motion_cycling": "Cycling",
+        "motion_standing": "Standing",
+        "motion_sitting": "Sitting",
+        "motion_unknown": "Unknown",
     },
 }
 
