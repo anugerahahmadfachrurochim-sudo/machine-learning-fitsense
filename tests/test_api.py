@@ -162,17 +162,42 @@ def test_motion_predict_returns_backend_fallback_with_model_metadata() -> None:
             "window_id": "window-1",
             "samples": [
                 {
-                    "accelerometer_x": 0.8,
+                        "accelerometer_x": 0.1,
                     "accelerometer_y": 0.1,
-                    "accelerometer_z": 9.8,
-                    "gyroscope_x": 0.1,
-                    "gyroscope_y": 0.1,
-                    "gyroscope_z": 0.1,
-                }
+                        "accelerometer_z": 9.8,
+                        "gyroscope_x": 0.0,
+                        "gyroscope_y": 0.0,
+                        "gyroscope_z": 0.1,
+                    },
+                    {
+                        "accelerometer_x": 0.2,
+                        "accelerometer_y": 0.1,
+                        "accelerometer_z": 10.0,
+                        "gyroscope_x": 0.0,
+                        "gyroscope_y": 0.0,
+                        "gyroscope_z": 0.5,
+                    },
+                    {
+                        "accelerometer_x": 0.1,
+                        "accelerometer_y": 0.2,
+                        "accelerometer_z": 9.7,
+                        "gyroscope_x": 0.0,
+                        "gyroscope_y": 0.0,
+                        "gyroscope_z": 0.2,
+                    },
+                    {
+                        "accelerometer_x": 0.2,
+                        "accelerometer_y": 0.2,
+                        "accelerometer_z": 10.1,
+                        "gyroscope_x": 0.0,
+                        "gyroscope_y": 0.0,
+                        "gyroscope_z": 0.4,
+                    },
             ],
         },
     )
 
     assert response.status_code == 200
-    assert response.json()["source"] == "backend_fallback"
+    assert response.json()["source"] == "backend_ml"
+    assert response.json()["modelType"] == "MLPClassifier"
     assert response.json()["activity"] == "walking"

@@ -105,6 +105,16 @@ python run_inference.py --locale en
 | `metabolic_model.joblib` | classification | metabolic screening |
 | `symptom_risk_model.joblib` | classification | symptom risk level |
 
+## Live motion classification
+
+`POST /motion/predict` extracts acceleration and gyroscope statistics from each
+sensor window and runs a cached `MLPClassifier` when the mobile TFLite model is
+unavailable or uncertain. Responses include the stable activity id, localized
+ID/EN label, confidence, model type, and version. Its bootstrap training
+examples are synthetic, so this is an integration/demo model until retrained
+with consented, labeled motion windows; it should not be treated as validated
+activity recognition.
+
 `models/metadata.json` records features, splits, metrics, locales, and
 limitations. `reports/model_card.md` is the human-readable model card.
 

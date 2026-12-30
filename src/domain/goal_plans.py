@@ -115,7 +115,7 @@ def _step_instructions(goal: str, key: str, locale: str) -> list[str]:
             "Gunakan rata-rata mingguan sebagai baseline, bukan satu angka harian.",
         ],
         ("gain_weight", "nutrition"): [
-            "Tambahkan sekitar 300 kcal dari makanan padat gizi sesuai target yang tersedia.",
+            "Tambahkan sekitar 300 kalori dari makanan padat gizi sesuai target yang tersedia.",
             "Susun tiga makan utama dan satu sampai dua camilan terencana.",
             "Tinjau tren berat setelah tujuh hari sebelum mengubah porsi lagi.",
         ],
@@ -192,7 +192,7 @@ def _step_instructions(goal: str, key: str, locale: str) -> list[str]:
             "Use a weekly average as the baseline, not one daily value.",
         ],
         ("gain_weight", "nutrition"): [
-            "Add about 300 kcal from nutrient-dense food when a target is available.",
+            "Add about 300 calories from nutrient-dense food when a target is available.",
             "Plan three main meals and one or two snacks.",
             "Review the seven-day weight trend before changing portions again.",
         ],
