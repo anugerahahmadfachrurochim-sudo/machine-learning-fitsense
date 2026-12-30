@@ -1,6 +1,7 @@
 name: ML CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, master, "1.0.0"]
   pull_request:
