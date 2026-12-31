@@ -58,20 +58,9 @@ jobs:
       - name: Generate SLSA subject hashes
         id: hash
         run: echo "hashes=$(sha256sum models-ci.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ml-ci-models
           path: models-ci.tar.gz
           if-no-files-found: error
           retention-days: 7
-
-  provenance:
-    if: github.event_name != 'pull_request'
-    needs: [train]
-    permissions:
-      actions: read
-      id-token: write
-      contents: read
-    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
-    with:
-      base64-subjects: ${{ needs.train.outputs.hashes }}
