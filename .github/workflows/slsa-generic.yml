@@ -16,8 +16,8 @@ jobs:
     outputs:
       hashes: ${{ steps.hash.outputs.hashes }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
           cache: pip
@@ -32,7 +32,7 @@ jobs:
       - name: Generate SLSA subject hashes
         id: hash
         run: echo "hashes=$(sha256sum ml-models.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ml-models-release
           path: ml-models.tar.gz

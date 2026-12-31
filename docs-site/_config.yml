@@ -1,0 +1,4 @@
+title: FitSense ml
+markdown: kramdown
+exclude:
+  - _site
