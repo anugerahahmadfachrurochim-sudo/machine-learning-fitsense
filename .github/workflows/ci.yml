@@ -35,6 +35,8 @@ jobs:
     name: Training smoke test
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      hashes: ${{ steps.hash.outputs.hashes }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,3 +53,25 @@ jobs:
         run: python run_inference.py --models models-ci --locale id
       - name: Inference in English
         run: python run_inference.py --models models-ci --locale en
+      - name: Package trained models
+        run: tar -czf models-ci.tar.gz models-ci
+      - name: Generate SLSA subject hashes
+        id: hash
+        run: echo "hashes=$(sha256sum models-ci.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-ci-models
+          path: models-ci.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  provenance:
+    if: github.event_name != 'pull_request'
+    needs: [train]
+    permissions:
+      actions: read
+      id-token: write
+      contents: read
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: ${{ needs.train.outputs.hashes }}
