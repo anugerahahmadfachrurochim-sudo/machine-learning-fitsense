@@ -1,0 +1,51 @@
+name: SLSA Generic Provenance (ML)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Train and package ML models
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      hashes: ${{ steps.hash.outputs.hashes }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Generate release dataset
+        run: python generate_dataset.py --rows 3000 --output data/release_dataset.csv
+      - name: Train models
+        run: python train.py --input data/release_dataset.csv --output models-release --reports reports-release
+      - name: Package trained models
+        run: tar -czf ml-models.tar.gz models-release
+      - name: Generate SLSA subject hashes
+        id: hash
+        run: echo "hashes=$(sha256sum ml-models.tar.gz | base64 -w0)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ml-models-release
+          path: ml-models.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  provenance:
+    needs: [build]
+    permissions:
+      actions: read
+      id-token: write
+      contents: write
+    uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v2.1.0
+    with:
+      base64-subjects: ${{ needs.build.outputs.hashes }}
+      upload-assets: true
