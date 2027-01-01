@@ -84,7 +84,7 @@ artifacts are tied to the scikit-learn version in `requirements.txt`; a
 different global installation cannot load them.
 
 ```powershell
-cd C:\Users\Nnoeccell\Applikasi-Penelitian\ml
+cd C:\Users\Nnoeccell\Applikasi-Penelitian\machine-learning-fitsense
 python -m pip install -r requirements.txt
 python generate_dataset.py --rows 20000 --output data/activity_health_dataset.csv
 python train.py --input data/activity_health_dataset.csv --output models

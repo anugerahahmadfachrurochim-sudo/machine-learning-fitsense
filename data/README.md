@@ -18,7 +18,7 @@ Some observation API fields are intentionally absent from a particular training 
 
 ## Regenerate bootstrap data
 
-From the `ml/` directory:
+From the `machine-learning-fitsense/` directory:
 
 ```powershell
 python generate_dataset.py --rows 20000 --output data/activity_health_dataset.csv
