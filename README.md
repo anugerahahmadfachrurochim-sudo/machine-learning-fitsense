@@ -143,3 +143,41 @@ switch language without calling again. Indonesian is the default.
   only uses values that a device, lab, wearable, or user actually supplies.
 - Retrain with consented, de-identified, professionally labeled data before
   making any health claim.
+
+## Service operation and verification
+
+Start the API from this directory with `python -m src.api.main`. It binds to
+`0.0.0.0:8082`; restrict network reachability in any non-local deployment.
+Use `GET /health` for liveness and `GET /models` to inspect the artifact
+compatibility/readiness result. A live HTTP process does not guarantee that
+trained artifacts passed the compatibility gate.
+
+If `FITSENSE_ML_API_KEY` is configured, send the matching `x-api-key` header
+to `/analyze` and `/predict`. Keep that value in a secret manager or local
+environment, never in a committed `.env`, test fixture, workflow log or docs.
+`/motion/predict` and public/readiness routes follow the route policy in
+`src/api/`; verify current behavior before changing deployment exposure.
+
+```powershell
+python -m pytest
+python run_inference.py --locale id
+python run_inference.py --locale en
+python train.py --input data/activity_health_dataset.csv --output models
+```
+
+Training overwrites generated model outputs in the chosen directory. Preserve
+the previous artifacts and reports before retraining if they are needed for
+comparison. Review evaluation and model-card limitations before promoting an
+artifact.
+
+## Documentation map
+
+- [Documentation index](docs/README.md)
+- [Architecture and module boundaries](docs/architecture.md)
+- [Training pipeline](docs/pipeline-flow.md)
+- [Inference flow](docs/inference-flow.md)
+- [API contract and routes](docs/api-contract.md)
+- [Bilingual data dictionary](docs/data_dictionary.md)
+- [Use case, class, activity and data flow diagrams](docs/diagrams.md)
+- [Dataset lineage and handling](data/README.md)
+- [Jekyll docs site](docs-site/index.md)
