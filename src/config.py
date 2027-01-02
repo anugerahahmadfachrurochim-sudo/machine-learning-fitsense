@@ -35,7 +35,8 @@ PREDICTION_LOG = ROOT / "logs" / "predictions.jsonl"
 
 # Shared secret with the backend. Empty means the API stays open (internal
 # deployment); when set, every prediction route requires the x-api-key header.
-API_KEY = os.getenv("FITSENSE_ML_API_KEY", "")
+# Accepts FITSENSE_ML_API_KEY (primary) or ML_API_KEY (matches backendfitsense).
+API_KEY = os.getenv("FITSENSE_ML_API_KEY") or os.getenv("ML_API_KEY", "")
 
 SUPPORTED_LOCALES = ("id", "en")
 DEFAULT_LOCALE = "id"

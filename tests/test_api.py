@@ -201,3 +201,36 @@ def test_motion_predict_returns_backend_fallback_with_model_metadata() -> None:
     assert response.json()["source"] == "backend_ml"
     assert response.json()["modelType"] == "MLPClassifier"
     assert response.json()["activity"] == "walking"
+
+
+def test_resolve_port_uses_env_with_default(monkeypatch) -> None:
+    from src.api.main import resolve_port
+
+    monkeypatch.delenv("PORT", raising=False)
+    assert resolve_port() == 8082
+
+    monkeypatch.setenv("PORT", "9090")
+    assert resolve_port() == 9090
+
+    monkeypatch.setenv("PORT", "   ")
+    assert resolve_port() == 8082
+
+
+def test_config_accepts_ml_api_key_fallback(monkeypatch) -> None:
+    import importlib
+
+    import src.config as cfg
+
+    monkeypatch.delenv("FITSENSE_ML_API_KEY", raising=False)
+    monkeypatch.setenv("ML_API_KEY", "shared-backend-secret")
+    reloaded = importlib.reload(cfg)
+    assert reloaded.API_KEY == "shared-backend-secret"
+
+    monkeypatch.setenv("FITSENSE_ML_API_KEY", "primary-ml-secret")
+    reloaded = importlib.reload(cfg)
+    assert reloaded.API_KEY == "primary-ml-secret"
+
+    monkeypatch.delenv("FITSENSE_ML_API_KEY", raising=False)
+    monkeypatch.delenv("ML_API_KEY", raising=False)
+    importlib.reload(cfg)
+

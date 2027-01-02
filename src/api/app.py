@@ -1,3 +1,4 @@
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -13,7 +14,7 @@ from .routes.goal_plan import router as goal_plan_router
 from .routes.wellness import router as wellness_router
 
 API_VERSION = "1.0.0"
-SERVICE_PORT = 8082
+SERVICE_PORT = int(os.getenv("PORT", "8082").strip() or "8082")
 
 
 @asynccontextmanager
