@@ -28,4 +28,4 @@ MAJOR.MINOR.PATCH
 ## Yang wajib dilakukan saat MAJOR naik
 
 - [ ] Reset MINOR dan PATCH ke `0`: `X.0.0`.
-- [ ] Jalankan `pwsh versioning/bump.ps1 -Part major -Message "..."` agar branch rilis `X.0.0` dan tag `vX.0.0` dibuat dan diverifikasi.
+- [ ] Jalankan `versioning/bump.exe -Part major -Message "..."` agar branch rilis `X.0.0` dan tag `vX.0.0` dibuat dan diverifikasi.

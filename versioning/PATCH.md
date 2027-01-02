@@ -28,4 +28,4 @@ MAJOR.MINOR.PATCH
 ## Yang wajib dilakukan saat PATCH naik
 
 - [ ] Naikkan angka PATCH: `X.Y.Z`.
-- [ ] Jalankan `pwsh versioning/bump.ps1 -Part patch -Message "..."` agar branch rilis `X.Y.Z` dan tag `vX.Y.Z` dibuat dan diverifikasi.
+- [ ] Jalankan `versioning/bump.exe -Part patch -Message "..."` agar branch rilis `X.Y.Z` dan tag `vX.Y.Z` dibuat dan diverifikasi.
