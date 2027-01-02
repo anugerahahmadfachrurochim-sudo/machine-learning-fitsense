@@ -28,8 +28,16 @@ MAJOR.MINOR.PATCH
 | [`MINOR.md`](MINOR.md) | Panduan lengkap kapan & bagaimana menaikkan MINOR |
 | [`PATCH.md`](PATCH.md) | Panduan lengkap kapan & bagaimana menaikkan PATCH |
 | [`version.json`](version.json) | Versi saat ini dalam format mesin (major/minor/patch/branch/gitTag) |
-| [`bump.exe`](bump.exe) | Script bump otomatis: naikkan versi, siapkan branch rilis `X.Y.Z`, update semua file, test, commit di branch rilis, annotated tag `vX.Y.Z`, verifikasi, push branch dan tag |
+| [`bump.exe`](bump.exe) | Script bump otomatis: naikkan versi, siapkan branch rilis `X.Y.Z`, update semua file, test, commit di branch rilis, annotated tag `vX.Y.Z`, verifikasi, push branch dan tag, lalu jadikan `X.Y.Z` default branch GitHub |
 | [`verify.exe`](verify.exe) | Script verifikasi: cocokkan versi di semua file, branch rilis `X.Y.Z`, tag `vX.Y.Z`, dan (dengan `-CheckGit`) keberadaan annotated tag serta branch rilis di Git |
+
+## Aturan default branch
+
+**Default branch GitHub selalu mengikuti versi rilis penuh `MAJOR.MINOR.PATCH`**
+(tanpa build number). Setiap bump MAJOR/MINOR/PATCH otomatis mengubah default
+branch ke branch rilis baru `X.Y.Z`, sehingga nama default branch sama dengan
+versi aplikasi yang dirilis. Token GitHub diambil dari `GITHUB_TOKEN`/`GH_TOKEN`
+atau `git credential fill`.
 
 ## Riwayat versi
 
