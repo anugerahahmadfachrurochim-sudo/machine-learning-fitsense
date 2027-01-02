@@ -135,8 +135,5 @@ Jika ragu antara dua pilihan, pilih yang lebih tinggi dampaknya bagi pemanggil l
 ## Checklist sebelum rilis
 
 - [ ] Tentukan jenis perubahan (MAJOR / MINOR / PATCH).
-- [ ] Update isi file `VERSION`.
-- [ ] Update tabel riwayat versi di dokumen ini.
-- [ ] Pastikan test (`pytest`) lulus dan model dapat dimuat.
-- [ ] Commit dan push ke branch rilis.
-- [ ] Buat tag `vX.Y.Z` dan push tag.
+- [ ] Jalankan `pwsh versioning/bump.ps1 -Part <major|minor|patch> -Message "..."` (otomatis memperbarui `versioning/version.json`, `VERSION`, `VERSION.md`, `versioning/*.md`, menjalankan `pytest`, membuat branch rilis `X.Y.Z`, commit, annotated tag `vX.Y.Z`, verifikasi `versioning/verify.ps1`, dan push branch + tag).
+- [ ] Untuk verifikasi manual kapan saja, jalankan `pwsh versioning/verify.ps1 -Tag vX.Y.Z -CheckGit`.
